@@ -56,6 +56,12 @@ type Pages = {
   "/members": {
     params: {};
   };
+  "/settings": {
+    params: {};
+  };
+  "/archived": {
+    params: {};
+  };
   "/workspace-invite/:workspaceId": {
     params: {
       "workspaceId": string;
@@ -69,7 +75,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/sign-in" | "/sign-up" | "/forgot-password" | "/reset-password" | "/dashboard" | "/workspaces" | "/workspaces/:workspaceId" | "/workspaces/:workspaceId/projects/:projectId" | "/workspaces/:workspaceId/projects/:projectId/tasks/:taskId" | "/my-tasks" | "/members" | "/workspace-invite/:workspaceId" | "/user/profile";
+    page: "/" | "/sign-in" | "/sign-up" | "/forgot-password" | "/reset-password" | "/dashboard" | "/workspaces" | "/workspaces/:workspaceId" | "/workspaces/:workspaceId/projects/:projectId" | "/workspaces/:workspaceId/projects/:projectId/tasks/:taskId" | "/my-tasks" | "/members" | "/settings" | "/archived" | "/workspace-invite/:workspaceId" | "/user/profile";
   };
   "routes/auth/auth-layout.tsx": {
     id: "routes/auth/auth-layout";
@@ -97,7 +103,7 @@ type RouteFiles = {
   };
   "routes/dashboard/dashboard-layout.tsx": {
     id: "routes/dashboard/dashboard-layout";
-    page: "/dashboard" | "/workspaces" | "/workspaces/:workspaceId" | "/workspaces/:workspaceId/projects/:projectId" | "/workspaces/:workspaceId/projects/:projectId/tasks/:taskId" | "/my-tasks" | "/members";
+    page: "/dashboard" | "/workspaces" | "/workspaces/:workspaceId" | "/workspaces/:workspaceId/projects/:projectId" | "/workspaces/:workspaceId/projects/:projectId/tasks/:taskId" | "/my-tasks" | "/members" | "/settings" | "/archived";
   };
   "routes/dashboard/index.tsx": {
     id: "routes/dashboard/index";
@@ -126,6 +132,14 @@ type RouteFiles = {
   "routes/dashboard/members.tsx": {
     id: "routes/dashboard/members";
     page: "/members";
+  };
+  "routes/dashboard/settings.tsx": {
+    id: "routes/dashboard/settings";
+    page: "/settings";
+  };
+  "routes/dashboard/archived.tsx": {
+    id: "routes/dashboard/archived";
+    page: "/archived";
   };
   "routes/dashboard/workspaces/workspace-invite.tsx": {
     id: "routes/dashboard/workspaces/workspace-invite";
@@ -157,6 +171,8 @@ type RouteModules = {
   "routes/dashboard/task/task-details": typeof import("./app/routes/dashboard/task/task-details.tsx");
   "routes/dashboard/my-tasks": typeof import("./app/routes/dashboard/my-tasks.tsx");
   "routes/dashboard/members": typeof import("./app/routes/dashboard/members.tsx");
+  "routes/dashboard/settings": typeof import("./app/routes/dashboard/settings.tsx");
+  "routes/dashboard/archived": typeof import("./app/routes/dashboard/archived.tsx");
   "routes/dashboard/workspaces/workspace-invite": typeof import("./app/routes/dashboard/workspaces/workspace-invite.tsx");
   "routes/user/user-layout": typeof import("./app/routes/user/user-layout.tsx");
   "routes/user/profile": typeof import("./app/routes/user/profile.tsx");

@@ -12,7 +12,7 @@ import { Watchers } from "@/components/task/watchers";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  useAchievedTaskMutation,
+  useArchivedTaskMutation,
   useTaskByIdQuery,
   useWatchTaskMutation,
 } from "@/hooks/use-task";
@@ -40,8 +40,8 @@ const TaskDetails = () => {
     isLoading: boolean;
   };
   const { mutate: watchTask, isPending: isWatching } = useWatchTaskMutation();
-  const { mutate: achievedTask, isPending: isAchieved } =
-    useAchievedTaskMutation();
+  const { mutate: archivedTask, isPending: isArchived } =
+    useArchivedTaskMutation();
 
   if (isLoading) {
     return (
@@ -82,12 +82,12 @@ const TaskDetails = () => {
     );
   };
 
-  const handleAchievedTask = () => {
-    achievedTask(
+  const handleArchivedTask = () => {
+    archivedTask(
       { taskId: task._id },
       {
         onSuccess: () => {
-          toast.success("Task achieved");
+          toast.success("Task archived");
         },
         onError: () => {
           toast.error("Failed to achieve task");
@@ -135,9 +135,9 @@ const TaskDetails = () => {
           <Button
             variant={"outline"}
             size="sm"
-            onClick={handleAchievedTask}
+            onClick={handleArchivedTask}
             className="w-fit"
-            disabled={isAchieved}
+            disabled={isArchived}
           >
             {task.isArchived ? "Unarchive" : "Archive"}
           </Button>
@@ -154,8 +154,8 @@ const TaskDetails = () => {
                     task.priority === "High"
                       ? "destructive"
                       : task.priority === "Medium"
-                      ? "default"
-                      : "outline"
+                        ? "default"
+                        : "outline"
                   }
                   className="mb-2 capitalize"
                 >
@@ -178,7 +178,7 @@ const TaskDetails = () => {
                 <Button
                   variant={"destructive"}
                   size="sm"
-                  onClick={() => {}}
+                  onClick={() => { }}
                   className="hidden md:block"
                 >
                   Delete Task

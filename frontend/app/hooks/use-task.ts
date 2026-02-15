@@ -194,7 +194,7 @@ export const useWatchTaskMutation = () => {
   });
 };
 
-export const useAchievedTaskMutation = () => {
+export const useArchivedTaskMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
